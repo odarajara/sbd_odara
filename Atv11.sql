@@ -73,3 +73,10 @@ FOR vw_clientes_ativos;
 -- 3. Executar exatamente a mesma consulta da aplicação (retorna apenas os 3 ativos)
 SELECT * FROM clientes;
 
+-- 1. Listar todos os sinônimos do seu schema e seus alvos reais
+SELECT synonym_name, table_owner, table_name, db_link
+FROM user_synonyms
+ORDER BY synonym_name;
+
+-- 2. Excluir o sinônimo (a tabela e a view originais permanecem intactas)
+DROP SYNONYM clientes;
